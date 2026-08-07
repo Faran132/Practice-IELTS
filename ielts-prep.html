@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IELTS Academic — Candidate Prep Booklet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#EAE6DA;
+    --paper-raised:#F1EEE3;
+    --ink:#1E2A38;
+    --ink-soft:#51606f;
+    --red-pen:#A63A2E;
+    --sage:#4E6B52;
+    --gold:#B8863B;
+    --rule:#C9C2AE;
+    --rule-strong:#a89f86;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'IBM Plex Sans', sans-serif;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:var(--gold);color:var(--paper);}
+  a{color:var(--red-pen);}
+
+  .sheet{
+    max-width:920px;
+    margin:0 auto;
+    padding:0 28px 100px;
+  }
+
+  /* ---------- HEADER / EXAM BOOKLET COVER ---------- */
+  header.cover{
+    border:2px solid var(--ink);
+    margin-top:36px;
+    padding:32px 32px 24px;
+    background:var(--paper-raised);
+    position:relative;
+  }
+  header.cover::before{
+    content:"ACADEMIC MODULE";
+    position:absolute;
+    top:-14px;
+    left:32px;
+    background:var(--ink);
+    color:var(--paper-raised);
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    letter-spacing:.14em;
+    padding:5px 12px;
+  }
+  .cover-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    gap:20px;
+    flex-wrap:wrap;
+  }
+  h1.title{
+    font-family:'Newsreader', serif;
+    font-weight:500;
+    font-size:clamp(34px, 5vw, 52px);
+    margin:6px 0 4px;
+    letter-spacing:-0.01em;
+  }
+  .subtitle{
+    font-size:15px;
+    color:var(--ink-soft);
+    max-width:52ch;
+  }
+  .stamp{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    border:1.5px solid var(--red-pen);
+    color:var(--red-pen);
+    padding:8px 12px;
+    transform:rotate(-4deg);
+    letter-spacing:.06em;
+    white-space:nowrap;
+  }
+  .field-row{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:14px 28px;
+    margin-top:26px;
+    padding-top:18px;
+    border-top:1px dashed var(--rule-strong);
+  }
+  .field label{
+    display:block;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:10.5px;
+    letter-spacing:.1em;
+    color:var(--ink-soft);
+    text-transform:uppercase;
+    margin-bottom:4px;
+  }
+  .field input{
+    width:100%;
+    border:none;
+    border-bottom:1px solid var(--rule-strong);
+    background:transparent;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:14px;
+    padding:4px 2px;
+    color:var(--ink);
+  }
+  .field input:focus{outline:none;border-bottom-color:var(--red-pen);}
+
+  /* ---------- MARGIN NOTES (signature element) ---------- */
+  .margin-note{
+    font-family:'Caveat', cursive;
+    color:var(--red-pen);
+    font-size:19px;
+    line-height:1.25;
+    max-width:220px;
+    transform:rotate(-1.2deg);
+  }
+  .margin-note svg{display:block;width:34px;margin-bottom:2px;opacity:.85;}
+
+  /* ---------- CLOCK WIDGET ---------- */
+  .clock-bar{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-top:22px;
+    background:var(--ink);
+    color:var(--paper-raised);
+    padding:14px 20px;
+    font-family:'IBM Plex Mono', monospace;
+    flex-wrap:wrap;
+    gap:12px;
+  }
+  .clock-time{font-size:28px; font-weight:600; letter-spacing:.02em;}
+  .clock-controls{display:flex; gap:8px; align-items:center; font-size:12px;}
+  .clock-controls button, .clock-controls select{
+    font-family:'IBM Plex Mono', monospace;
+    background:transparent;
+    border:1px solid #ffffff44;
+    color:var(--paper-raised);
+    padding:7px 11px;
+    cursor:pointer;
+    font-size:12px;
+  }
+  .clock-controls button:hover{background:#ffffff1a;}
+  .clock-label{font-size:11px; letter-spacing:.1em; opacity:.7; text-transform:uppercase;}
+
+  /* ---------- NAV ---------- */
+  nav.tabs{
+    display:flex;
+    gap:2px;
+    margin-top:28px;
+    border-bottom:2px solid var(--ink);
+    flex-wrap:wrap;
+  }
+  nav.tabs button{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12.5px;
+    letter-spacing:.05em;
+    background:var(--paper);
+    border:1px solid var(--rule-strong);
+    border-bottom:none;
+    color:var(--ink-soft);
+    padding:11px 18px;
+    cursor:pointer;
+    position:relative;
+    top:2px;
+  }
+  nav.tabs button.active{
+    background:var(--paper-raised);
+    color:var(--ink);
+    border-color:var(--ink);
+    border-bottom:2px solid var(--paper-raised);
+    font-weight:600;
+  }
+
+  section.panel{display:none; padding-top:34px;}
+  section.panel.active{display:block;}
+
+  h2.section-title{
+    font-family:'Newsreader', serif;
+    font-size:26px;
+    font-weight:500;
+    display:flex;
+    align-items:baseline;
+    gap:10px;
+    margin-bottom:6px;
+  }
+  h2.section-title .num{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13px;
+    color:var(--gold);
+    border:1px solid var(--gold);
+    padding:2px 7px;
+  }
+  .section-lede{color:var(--ink-soft); font-size:14.5px; margin-bottom:22px; max-width:62ch;}
+
+  .passage{
+    background:var(--paper-raised);
+    border:1px solid var(--rule-strong);
+    padding:24px 26px;
+    font-size:15px;
+    column-count:1;
+  }
+  .passage p{margin:0 0 14px;}
+  .passage h3{font-family:'Newsreader', serif; font-size:19px; font-weight:600; margin-top:0;}
+
+  .qwrap{margin-top:24px;}
+  .q{
+    border-top:1px solid var(--rule);
+    padding:16px 0;
+  }
+  .q p.qtext{font-weight:500; margin:0 0 10px;}
+  .q .opts{display:flex; flex-direction:column; gap:7px;}
+  .q label{
+    display:flex; align-items:center; gap:9px;
+    font-size:14px; cursor:pointer; padding:4px 0;
+  }
+  .q input[type=radio]{accent-color:var(--red-pen);}
+  .check-btn, .primary-btn{
+    font-family:'IBM Plex Mono', monospace;
+    background:var(--ink);
+    color:var(--paper-raised);
+    border:none;
+    padding:11px 20px;
+    font-size:12.5px;
+    letter-spacing:.06em;
+    cursor:pointer;
+    margin-top:18px;
+  }
+  .check-btn:hover, .primary-btn:hover{background:var(--red-pen);}
+  .check-btn:disabled, .primary-btn:disabled{opacity:.5; cursor:wait;}
+
+  .result-box{
+    margin-top:18px;
+    padding:14px 18px;
+    border-left:3px solid var(--sage);
+    background:#4e6b5214;
+    font-size:14px;
+    display:none;
+  }
+  .result-box.show{display:block;}
+  .q.correct{border-left:3px solid var(--sage); padding-left:12px;}
+  .q.wrong{border-left:3px solid var(--red-pen); padding-left:12px;}
+
+  textarea{
+    width:100%;
+    min-height:220px;
+    font-family:'IBM Plex Sans', sans-serif;
+    font-size:14.5px;
+    padding:16px;
+    border:1px solid var(--rule-strong);
+    background:var(--paper-raised);
+    color:var(--ink);
+    resize:vertical;
+    line-height:1.6;
+  }
+  textarea:focus{outline:none; border-color:var(--ink);}
+  .word-count{font-family:'IBM Plex Mono', monospace; font-size:11.5px; color:var(--ink-soft); margin-top:6px;}
+
+  .prompt-box{
+    background:var(--paper-raised);
+    border-left:3px solid var(--gold);
+    padding:16px 20px;
+    font-size:14.5px;
+    margin-bottom:18px;
+  }
+  .prompt-box .tag{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:10.5px;
+    color:var(--gold);
+    letter-spacing:.1em;
+    display:block;
+    margin-bottom:6px;
+  }
+
+  .feedback-box{
+    margin-top:22px;
+    border:1px solid var(--rule-strong);
+    padding:20px 22px;
+    background:var(--paper-raised);
+    display:none;
+    font-size:14.5px;
+    white-space:pre-wrap;
+  }
+  .feedback-box.show{display:block;}
+  .feedback-box .fb-title{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px; letter-spacing:.1em; color:var(--red-pen);
+    margin-bottom:10px; display:block;
+  }
+
+  .cue-card{
+    background:var(--paper-raised);
+    border:2px solid var(--ink);
+    padding:26px;
+    max-width:520px;
+  }
+  .cue-card .cue-label{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px; letter-spacing:.1em; color:var(--ink-soft);
+    text-transform:uppercase;
+  }
+  .cue-card h3{font-family:'Newsreader', serif; font-size:22px; font-weight:500; margin:8px 0 14px;}
+  .cue-card ul{margin:0; padding-left:18px; font-size:14.5px;}
+  .cue-card li{margin-bottom:6px;}
+  .cue-nav{display:flex; gap:10px; margin-top:18px;}
+  .cue-nav button{
+    font-family:'IBM Plex Mono', monospace;
+    background:transparent; border:1px solid var(--ink); color:var(--ink);
+    padding:9px 16px; font-size:12px; cursor:pointer;
+  }
+  .cue-nav button:hover{background:var(--ink); color:var(--paper-raised);}
+
+  table.bandtable{width:100%; border-collapse:collapse; font-size:13.5px; margin-top:8px;}
+  table.bandtable th, table.bandtable td{
+    border:1px solid var(--rule-strong); padding:9px 12px; text-align:left;
+  }
+  table.bandtable th{
+    background:var(--ink); color:var(--paper-raised);
+    font-family:'IBM Plex Mono', monospace; font-size:11px; letter-spacing:.06em;
+  }
+  table.bandtable tr:nth-child(even){background:var(--paper-raised);}
+
+  footer{
+    margin-top:60px;
+    padding-top:20px;
+    border-top:1px solid var(--rule-strong);
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    color:var(--ink-soft);
+    letter-spacing:.04em;
+  }
+
+  @media (max-width: 600px){
+    .field-row{grid-template-columns:1fr;}
+    .clock-time{font-size:22px;}
+  }
+</style>
+</head>
+<body>
+<div class="sheet">
+
+  <header class="cover">
+    <div class="cover-top">
+      <div>
+        <span class="margin-note" style="display:inline-block; margin-bottom:6px;">band 7, here we come →</span>
+        <h1 class="title">IELTS Academic<br>Candidate Prep Booklet</h1>
+        <p class="subtitle">Timed practice for Listening, Reading, Writing and Speaking — built for the Academic module, self-marked, no login required.</p>
+      </div>
+      <div class="stamp">SELF-STUDY<br>EDITION</div>
+    </div>
+    <div class="field-row">
+      <div class="field"><label>Candidate name</label><input type="text" placeholder="Your name" id="candidateName"></div>
+      <div class="field"><label>Target band</label><input type="text" placeholder="e.g. 7.0" id="targetBand"></div>
+    </div>
+  </header>
+
+  <div class="clock-bar">
+    <div>
+      <span class="clock-label" id="clockLabel">Practice timer</span><br>
+      <span class="clock-time" id="clockDisplay">00:00</span>
+    </div>
+    <div class="clock-controls">
+      <select id="presetSelect">
+        <option value="60">1 min — cue card prep</option>
+        <option value="120">2 min — cue card speak</option>
+        <option value="1200">20 min — reading section</option>
+        <option value="2400">40 min — writing section</option>
+      </select>
+      <button id="startBtn">Start</button>
+      <button id="resetBtn">Reset</button>
+    </div>
+  </div>
+
+  <nav class="tabs" id="tabs">
+    <button data-panel="reading" class="active">01 · Reading</button>
+    <button data-panel="writing">02 · Writing</button>
+    <button data-panel="speaking">03 · Speaking</button>
+    <button data-panel="listening">04 · Listening</button>
+    <button data-panel="bands">05 · Band Scores</button>
+  </nav>
+
+  <!-- READING -->
+  <section class="panel active" id="reading">
+    <h2 class="section-title"><span class="num">01</span> Reading — Passage 1</h2>
+    <p class="section-lede">Read the passage, then answer the five questions below. Give yourself 8–10 minutes for a passage this length.</p>
+
+    <div class="passage">
+      <h3>The Return of the Urban Fox</h3>
+      <p>Foxes have lived alongside cities for over a century, but their numbers in dense urban centres have risen sharply since the 1980s. Researchers initially assumed the animals were pushed into towns by shrinking rural habitat. More recent tracking studies suggest a different explanation: foxes are not being displaced, they are being drawn in.</p>
+      <p>Urban environments offer a steadier food supply than the countryside, from discarded takeaway containers to garden compost heaps, and a milder microclimate thanks to heat retained by buildings and pavement. Litters born in cities also tend to be smaller but survive at higher rates, since urban foxes face fewer natural predators and less competition over territory than their rural counterparts.</p>
+      <p>This has led to a measurable behavioural shift. Urban foxes have shorter snouts and smaller brains relative to body size than rural foxes, a pattern researchers compare to early-stage domestication, though foxes remain wild animals and should never be treated as pets. Their skulls are evolving to suit a diet of scavenged food rather than hunted prey, favouring strength for crunching over precision for chasing.</p>
+      <p>Not every city is equally hospitable. Foxes favour low-rise housing with gardens over dense high-rise districts, and their density correlates more closely with the amount of accessible green space than with a city's overall population. Councils that have tried to reduce fox numbers through culling report limited long-term success, as vacated territories are quickly reoccupied by foxes from neighbouring areas.</p>
+    </div>
+
+    <div class="qwrap" id="readingQs">
+      <div class="q" data-answer="b">
+        <p class="qtext">1. According to the passage, why did researchers initially believe foxes moved into cities?</p>
+        <div class="opts">
+          <label><input type="radio" name="q1" value="a"> Because of milder urban temperatures</label>
+          <label><input type="radio" name="q1" value="b"> Because rural habitat was disappearing</label>
+          <label><input type="radio" name="q1" value="c"> Because cities had fewer predators</label>
+        </div>
+      </div>
+      <div class="q" data-answer="c">
+        <p class="qtext">2. What is true of city fox litters compared to rural ones?</p>
+        <div class="opts">
+          <label><input type="radio" name="q2" value="a"> They are larger but survive less often</label>
+          <label><input type="radio" name="q2" value="b"> They are the same size but survive more often</label>
+          <label><input type="radio" name="q2" value="c"> They are smaller but survive more often</label>
+        </div>
+      </div>
+      <div class="q" data-answer="a">
+        <p class="qtext">3. The comparison to "early-stage domestication" refers to changes in:</p>
+        <div class="opts">
+          <label><input type="radio" name="q3" value="a"> Skull and brain proportions</label>
+          <label><input type="radio" name="q3" value="b"> Fur colour and thickness</label>
+          <label><input type="radio" name="q3" value="c"> Social pack behaviour</label>
+        </div>
+      </div>
+      <div class="q" data-answer="b">
+        <p class="qtext">4. Fox density is most strongly linked to:</p>
+        <div class="opts">
+          <label><input type="radio" name="q4" value="a"> A city's total population size</label>
+          <label><input type="radio" name="q4" value="b"> The amount of accessible green space</label>
+          <label><input type="radio" name="q4" value="c"> The number of high-rise buildings</label>
+        </div>
+      </div>
+      <div class="q" data-answer="c">
+        <p class="qtext">5. What does the passage say about culling programmes?</p>
+        <div class="opts">
+          <label><input type="radio" name="q5" value="a"> They have permanently reduced fox populations</label>
+          <label><input type="radio" name="q5" value="b"> They are illegal in most cities</label>
+          <label><input type="radio" name="q5" value="c"> Territories are quickly reoccupied afterward</label>
+        </div>
+      </div>
+    </div>
+
+    <button class="check-btn" onclick="checkReading()">Check answers</button>
+    <div class="result-box" id="readingResult"></div>
+  </section>
+
+  <!-- WRITING -->
+  <section class="panel" id="writing">
+    <h2 class="section-title"><span class="num">02</span> Writing — Task 2</h2>
+    <p class="section-lede">Write at least 250 words in 40 minutes. When you're done, get instant feedback scored against the four IELTS band criteria.</p>
+
+    <div class="prompt-box">
+      <span class="tag">Task 2 Prompt</span>
+      Some people believe that unpaid community service should be a compulsory part of high school education. To what extent do you agree or disagree?
+    </div>
+
+    <textarea id="essayInput" placeholder="Start writing your essay here…"></textarea>
+    <div class="word-count" id="wordCount">0 words</div>
+    <button class="primary-btn" id="feedbackBtn" onclick="getWritingFeedback()">Get band feedback</button>
+
+    <div class="feedback-box" id="feedbackBox">
+      <span class="fb-title">Examiner notes</span>
+      <div id="feedbackContent"></div>
+    </div>
+  </section>
+
+  <!-- SPEAKING -->
+  <section class="panel" id="speaking">
+    <h2 class="section-title"><span class="num">03</span> Speaking — Part 2 Cue Card</h2>
+    <p class="section-lede">You get 1 minute to prepare (use the timer above), then speak for up to 2 minutes without stopping. Cycle through cue cards for variety.</p>
+
+    <div class="cue-card" id="cueCard">
+      <span class="cue-label">Cue Card 1 of 5</span>
+      <h3>Describe a skill you would like to learn</h3>
+      <p>You should say:</p>
+      <ul>
+        <li>what the skill is</li>
+        <li>how you would learn it</li>
+        <li>how long it would take to learn</li>
+        <li>and explain why you want to learn this skill</li>
+      </ul>
+    </div>
+    <div class="cue-nav">
+      <button onclick="prevCue()">← Previous</button>
+      <button onclick="nextCue()">Next →</button>
+    </div>
+  </section>
+
+  <!-- LISTENING -->
+  <section class="panel" id="listening">
+    <h2 class="section-title"><span class="num">04</span> Listening — Strategy Notes</h2>
+    <p class="section-lede">This booklet is text-based, so full audio sections aren't included here — but these are the habits that move the needle most on test day.</p>
+    <div class="passage">
+      <h3>Before the recording starts</h3>
+      <p>Skim the questions for each section in the seconds you're given. Underline keywords — especially numbers, names, and dates — so you know exactly what you're listening for before the audio begins.</p>
+      <h3>While listening</h3>
+      <p>Answers come in order. If you miss one, don't dwell — move to the next question immediately. Watch for distractors: speakers often say a wrong answer first, then correct themselves ("the meeting's on Tuesday — actually, sorry, Wednesday").</p>
+      <h3>Spelling and form</h3>
+      <p>Section 1 answers are usually names, numbers, or short forms — spelling mistakes cost marks even if you heard correctly. Practice writing British spellings (e.g. "centre," "colour") since the test defaults to British English.</p>
+    </div>
+  </section>
+
+  <!-- BAND SCORES -->
+  <section class="panel" id="bands">
+    <h2 class="section-title"><span class="num">05</span> Understanding Band Scores</h2>
+    <p class="section-lede">Your overall band is the average of all four sections, rounded to the nearest 0.5 or whole band.</p>
+    <table class="bandtable">
+      <tr><th>Band</th><th>Skill Level</th><th>What it typically means</th></tr>
+      <tr><td>9.0</td><td>Expert</td><td>Full operational command of English</td></tr>
+      <tr><td>7.0–8.0</td><td>Good–Very Good</td><td>Operational command, occasional inaccuracies; common target for skilled migration</td></tr>
+      <tr><td>6.0–6.5</td><td>Competent</td><td>Effective command despite inaccuracies; common minimum for university admission</td></tr>
+      <tr><td>5.0–5.5</td><td>Modest</td><td>Partial command, frequent problems in complex language</td></tr>
+      <tr><td>&lt;5.0</td><td>Limited–Extremely Limited</td><td>Significant communication breakdowns likely</td></tr>
+    </table>
+  </section>
+
+  <footer>
+    IELTS is a registered trademark jointly owned by the British Council, IDP, and Cambridge Assessment English. This booklet is an independent self-study tool and is not affiliated with or endorsed by them.
+  </footer>
+</div>
+
+<script>
+  // ---------- TABS ----------
+  document.querySelectorAll('nav.tabs button').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      document.querySelectorAll('nav.tabs button').forEach(b=>b.classList.remove('active'));
+      document.querySelectorAll('section.panel').forEach(p=>p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById(btn.dataset.panel).classList.add('active');
+    });
+  });
+
+  // ---------- CLOCK ----------
+  let timeLeft = 60, timerInterval = null, running = false;
+  const clockDisplay = document.getElementById('clockDisplay');
+  const clockLabel = document.getElementById('clockLabel');
+  const presetSelect = document.getElementById('presetSelect');
+
+  function formatTime(s){
+    const m = Math.floor(s/60).toString().padStart(2,'0');
+    const sec = (s%60).toString().padStart(2,'0');
+    return m+':'+sec;
+  }
+  function updateClock(){ clockDisplay.textContent = formatTime(timeLeft); }
+  presetSelect.addEventListener('change', ()=>{
+    clearInterval(timerInterval); running=false;
+    timeLeft = parseInt(presetSelect.value);
+    updateClock();
+    document.getElementById('startBtn').textContent='Start';
+  });
+  timeLeft = parseInt(presetSelect.value); updateClock();
+
+  document.getElementById('startBtn').addEventListener('click', ()=>{
+    if(running){
+      clearInterval(timerInterval); running=false;
+      document.getElementById('startBtn').textContent='Resume';
+      clockLabel.textContent='Paused';
+    } else {
+      running=true;
+      document.getElementById('startBtn').textContent='Pause';
+      clockLabel.textContent='Running';
+      timerInterval = setInterval(()=>{
+        if(timeLeft>0){ timeLeft--; updateClock(); }
+        else { clearInterval(timerInterval); running=false; clockLabel.textContent="Time's up"; document.getElementById('startBtn').textContent='Start'; }
+      },1000);
+    }
+  });
+  document.getElementById('resetBtn').addEventListener('click', ()=>{
+    clearInterval(timerInterval); running=false;
+    timeLeft = parseInt(presetSelect.value);
+    updateClock();
+    clockLabel.textContent='Practice timer';
+    document.getElementById('startBtn').textContent='Start';
+  });
+
+  // ---------- READING CHECK ----------
+  function checkReading(){
+    const qs = document.querySelectorAll('#readingQs .q');
+    let correct = 0;
+    qs.forEach(q=>{
+      const name = q.querySelector('input').name;
+      const selected = document.querySelector(`input[name="${name}"]:checked`);
+      q.classList.remove('correct','wrong');
+      if(selected && selected.value === q.dataset.answer){
+        q.classList.add('correct'); correct++;
+      } else {
+        q.classList.add('wrong');
+      }
+    });
+    const box = document.getElementById('readingResult');
+    box.classList.add('show');
+    box.textContent = `You scored ${correct} out of 5. ${correct>=4 ? "Strong result — that's roughly band 7+ territory for this passage." : "Review the highlighted questions, then re-read the relevant paragraph before moving on."}`;
+  }
+
+  // ---------- WRITING WORD COUNT ----------
+  const essayInput = document.getElementById('essayInput');
+  const wordCount = document.getElementById('wordCount');
+  essayInput.addEventListener('input', ()=>{
+    const words = essayInput.value.trim().split(/\s+/).filter(Boolean).length;
+    wordCount.textContent = `${words} words` + (words < 250 ? ` — aim for 250+` : ` — good length`);
+  });
+
+  // ---------- WRITING FEEDBACK (Claude API) ----------
+  async function getWritingFeedback(){
+    const essay = essayInput.value.trim();
+    const btn = document.getElementById('feedbackBtn');
+    const box = document.getElementById('feedbackBox');
+    const content = document.getElementById('feedbackContent');
+    if(essay.split(/\s+/).filter(Boolean).length < 50){
+      box.classList.add('show');
+      content.textContent = "Write at least a few sentences before requesting feedback — aim for the full 250 words for an accurate band estimate.";
+      return;
+    }
+    btn.disabled = true; btn.textContent = 'Marking…';
+    box.classList.add('show');
+    content.textContent = 'Reading your essay…';
+    try{
+      const response = await fetch("https://api.anthropic.com/v1/messages", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          model: "claude-sonnet-4-6",
+          max_tokens: 1000,
+          messages: [{
+            role: "user",
+            content: `You are an IELTS Writing Task 2 examiner. Score this essay against the four official band criteria (Task Response, Coherence & Cohesion, Lexical Resource, Grammatical Range & Accuracy), giving a band 0-9 for each and an overall band. Then give 3 specific, actionable improvement notes. Keep the whole response under 220 words, plain text, no markdown headers, use short labeled lines.
+
+Prompt given to candidate: "Some people believe that unpaid community service should be a compulsory part of high school education. To what extent do you agree or disagree?"
+
+Essay:
+${essay}`
+          }]
+        })
+      });
+      const data = await response.json();
+      const text = data.content.map(b=>b.text||"").join("\n");
+      content.textContent = text || "Couldn't get feedback — try again in a moment.";
+    } catch(err){
+      content.textContent = "Something went wrong reaching the marking service. Try again in a moment.";
+    }
+    btn.disabled = false; btn.textContent = 'Get band feedback';
+  }
+
+  // ---------- SPEAKING CUE CARDS ----------
+  const cueCards = [
+    { title:"Describe a skill you would like to learn", points:["what the skill is","how you would learn it","how long it would take to learn","and explain why you want to learn this skill"] },
+    { title:"Describe a piece of technology you find useful", points:["what it is","how often you use it","what you use it for","and explain why it is useful to you"] },
+    { title:"Describe a decision that was difficult to make", points:["what the decision was","when you made it","who helped you make it","and explain why it was difficult"] },
+    { title:"Describe a place you would like to visit in the future", points:["where it is","how you learned about it","what you would do there","and explain why you want to visit it"] },
+    { title:"Describe a book that had a strong impact on you", points:["what the book was about","when you read it","why you read it","and explain what impact it had on you"] }
+  ];
+  let cueIndex = 0;
+  function renderCue(){
+    const c = cueCards[cueIndex];
+    document.querySelector('#cueCard .cue-label').textContent = `Cue Card ${cueIndex+1} of ${cueCards.length}`;
+    document.querySelector('#cueCard h3').textContent = c.title;
+    document.querySelector('#cueCard ul').innerHTML = c.points.map(p=>`<li>${p}</li>`).join('');
+  }
+  function nextCue(){ cueIndex = (cueIndex+1) % cueCards.length; renderCue(); }
+  function prevCue(){ cueIndex = (cueIndex-1+cueCards.length) % cueCards.length; renderCue(); }
+</script>
+</body>
+</html>
